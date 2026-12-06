@@ -1,0 +1,66 @@
+{
+  "name": "sdlc-governance-vscode",
+  "displayName": "SDLC Governance Platform",
+  "description": "Multi-Agent Council-Based SDLC Compliance & Governance Sidebar",
+  "version": "2.0.0",
+  "publisher": "sdlc-governance",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:sdlcGovernance.sidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sdlcGovernance",
+          "title": "SDLC Governance",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "sdlcGovernance": [
+        {
+          "type": "webview",
+          "id": "sdlcGovernance.sidebar",
+          "name": "Governance Hub"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sdlcGovernance.refresh",
+        "title": "SDLC Governance: Refresh Dashboard"
+      },
+      {
+        "command": "sdlcGovernance.login",
+        "title": "SDLC Governance: Sign In"
+      }
+    ],
+    "configuration": {
+      "title": "SDLC Governance",
+      "properties": {
+        "sdlcGovernance.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000/api/v1",
+          "description": "Backend API base URL for SDLC Governance Platform."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.2"
+  }
+}
